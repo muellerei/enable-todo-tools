@@ -4,9 +4,13 @@ All notable changes to enable-todo-tools are listed here. The format follows [Ke
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - The marketplace entry no longer repeats the plugin description; `plugin.json` is the one place it is kept. The two copies had drifted apart. Claude Code takes the description from `plugin.json` when the entry has none: checked with Claude Code 2.1.327, with a separate config, by adding a marketplace without the entry's description from a local path and reading `claude plugin list --available --json`.
+- Every check runs from one script, `check.sh`, on each push and pull request and once a week against the latest Claude Code. Next to the tests it starts Claude Code without the mod and with it and compares the tools on offer, so a Claude Code that renames the variable or offers the todo tools by default again turns the check red. Biome lints the code; its recommended rules found nothing to change.
+- Tested with Claude Code 2.1.358 and Sonnet 5.6, on the tool list a session starts with: without the mod the four todo tools are missing, with it they are there, and `CLAUDE_CODE_ENABLE_TODO_TOOLS=0` from outside still keeps them off.
 
 ## [0.1.0] - 2026-10-04
 

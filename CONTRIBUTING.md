@@ -14,24 +14,20 @@ Open an [issue](https://github.com/muellerei/enable-todo-tools/issues) or start 
 
 ## Build and check
 
-You need Claude Code (the version is under Requirements in the README) and Node. From a clone:
+You need Claude Code (the version is under Requirements in the README), Node and Python 3. From a clone:
 
 ```bash
-claude plugin validate --strict .
-claude plugin test .
-claude --plugin-dir . -p "reply with the word ok"   # lays down the types tsc needs, once
-npx -p typescript@5 tsc -p .
-npx prettier@3 --check hooks
+sh check.sh
 ```
 
-The third line is a short call to the model, so you need to be signed in. Stuck on a step? Tell me. I'd rather fix this page than have you struggle.
+It runs the same checks as the CI. It starts Claude Code twice but never calls a model, so you don't need to be signed in. Stuck on a step? Tell me. I'd rather fix this page than have you struggle.
 
 ## What makes a change easy to merge
 
 A few things help a pull request go in smoothly. None of them is a hurdle, and none stands in the way of an idea:
 
 - A test that fails without your change, so we both see it works.
-- A line under `[Unreleased]` in `CHANGELOG.md` when behaviour changes (add the heading if it isn't there yet).
+- A line under `[Unreleased]` in `CHANGELOG.md` when behaviour changes.
 - One thought per pull request, with a short subject line in English ("Keep the variable when it is set to 0").
 
 Not sure about any of it? Open the pull request anyway and we'll sort it out together. It doesn't need an issue first, and a change written with an AI tool is welcome too. Please run the checks and read the diff yourself before you send it.

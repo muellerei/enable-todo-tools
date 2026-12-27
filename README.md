@@ -1,14 +1,21 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+    <img src="docs/images/banner-light.svg" width="900" alt="enable-todo-tools: switches Claude Code's todo tools on for the models that have them left out">
+  </picture>
+</p>
+
 # enable-todo-tools
 
 Switches Claude Code's todo tools on for the models that have them left out.
 
-Since Claude Code 2.1.268 the todo tools (`TaskCreate`, `TaskUpdate`, `TaskGet`, `TaskList`) are offered by default only on Claude 3.x, Opus 4 to 4.7, Sonnet 4 to 4.6 and Haiku 4.5. On newer models (for example Sonnet 5.5) they are left out, because those models keep track of multi-step work without a written checklist ([Task tool availability](https://code.claude.com/docs/en/tools-reference#task-tool-availability)). Anything that reads Claude's todo list, such as a progress line, then has nothing to show.
+Since Claude Code 2.1.268 the todo tools (`TaskCreate`, `TaskUpdate`, `TaskGet`, `TaskList`) are offered by default only on Claude 3.x, Opus 4 to 4.7, Sonnet 4 to 4.6 and Haiku 4.5. On newer models (for example Sonnet 5.5) they are left out, because those models keep track of multi-step work without a written checklist ([Task tool availability](https://code.claude.com/docs/en/tools-reference#task-tool-availability)). Background and cloud sessions have them on every model (same page). Anything that reads Claude's todo list, such as a progress line, then has nothing to show.
 
 This mod was made for [task-line](https://github.com/muellerei/task-line), a progress line above the prompt that shows the todo lists Claude keeps. task-line only reads lists and creates none, so on a newer model its line stays empty until Claude keeps a list. enable-todo-tools is the separate, opt-in way to get the lists back. Each works alone: this mod changes nothing about what is drawn, and task-line works without it on every model that has the todo tools.
 
 ## Requirements
 
-- Claude Code 2.1.287 or later (mods). Tested with 2.1.288 and 2.1.289.
+- Claude Code 2.1.287 or later (mods). Tested with 2.1.358.
 - The variable it sets needs Claude Code 2.1.233 or later.
 
 ## What it does
@@ -44,10 +51,10 @@ Start a session on a newer model and ask Claude to "make a todo list with three 
 
 ## Should you turn it on?
 
-Claude Code leaves the todo tools out on newer models on purpose: "On newer models, Claude keeps track of multi-step work without a written checklist, and the tools' definitions and reminders take up context." (Claude Code's documentation, [Task tool availability](https://code.claude.com/docs/en/tools-reference#task-tool-availability), as of Claude Code 2.1.288). This mod undoes that choice, so it is worth it when you want what the tools give:
+Claude Code leaves the todo tools out on newer models on purpose: "On later models, Claude keeps track of multi-step work without a written checklist, and the tools' definitions and reminders take up context." (Claude Code's documentation, [Task tool availability](https://code.claude.com/docs/en/tools-reference#task-tool-availability), as of Claude Code 2.1.358). This mod undoes that choice, so it is worth it when you want what the tools give:
 
 - **A list that something can show.** A display such as [task-line](https://github.com/muellerei/task-line) reads the list Claude keeps. Without the tools, "Claude adds nothing to the task list while it works" (same page), and there is nothing to read.
-- **The shared task list of agent teams.** Without the Task tools, an agent "coordinates with its team through messages instead of the shared task list" (same page).
+- **The shared task list of agent teams.** Agents without the Task tools "coordinate through messages instead of the shared task list" ([Agent teams](https://code.claude.com/docs/en/agent-teams)).
 
 A model that does not need a list works without one, so nothing breaks if you leave the mod out.
 
@@ -68,12 +75,12 @@ Report problems and ideas as issues at https://github.com/muellerei/enable-todo-
 ## Develop
 
 ```bash
-claude plugin validate --strict .
-claude plugin test .
-claude --plugin-dir .          # lays the engine's types into .claude-plugin/types for the editor and tsc
-npx -p typescript@5 tsc -p .
-npx prettier@3 --check hooks
+sh check.sh
 ```
+
+It runs every check, the same script the CI runs on every push and pull request and once a week against the latest Claude Code (`.github/workflows/check.yml`). Besides the tests it starts Claude Code once without the mod and once with it and compares the tools on offer. Both starts end with `/exit` before a model is called, so they need no sign-in and cost nothing. The start with the mod also lays the engine's types into `.claude-plugin/types` for the editor and `tsc`.
+
+The banner and the social preview come from `docs/src/banner.py`. Change the script, not the SVG.
 
 ## License
 
