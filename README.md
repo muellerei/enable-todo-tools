@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+    <img src="docs/images/banner-light.svg" width="900" alt="enable-todo-tools: switches Claude Code's todo tools on for the models that have them left out">
+  </picture>
+</p>
+
 # enable-todo-tools
 
 Switches Claude Code's todo tools on for the models that have them left out.
