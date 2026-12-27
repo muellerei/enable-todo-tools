@@ -27,7 +27,7 @@ It runs the same checks as the CI. It starts Claude Code twice but never calls a
 A few things help a pull request go in smoothly. None of them is a hurdle, and none stands in the way of an idea:
 
 - A test that fails without your change, so we both see it works.
-- A line under `[Unreleased]` in `CHANGELOG.md` when behaviour changes (add the heading if it isn't there yet).
+- A line under `[Unreleased]` in `CHANGELOG.md` when behaviour changes.
 - One thought per pull request, with a short subject line in English ("Keep the variable when it is set to 0").
 
 Not sure about any of it? Open the pull request anyway and we'll sort it out together. It doesn't need an issue first, and a change written with an AI tool is welcome too. Please run the checks and read the diff yourself before you send it.
