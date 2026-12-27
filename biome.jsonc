@@ -1,0 +1,6 @@
+{
+  "files": { "includes": ["hooks/**"] },
+  // Prettier formats; Biome only lints.
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false }
+}

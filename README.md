@@ -15,7 +15,7 @@ This mod was made for [task-line](https://github.com/muellerei/task-line), a pro
 
 ## Requirements
 
-- Claude Code 2.1.287 or later (mods). Tested with 2.1.288 and 2.1.289.
+- Claude Code 2.1.287 or later (mods). Tested with 2.1.358.
 - The variable it sets needs Claude Code 2.1.233 or later.
 
 ## What it does
@@ -75,12 +75,12 @@ Report problems and ideas as issues at https://github.com/muellerei/enable-todo-
 ## Develop
 
 ```bash
-claude plugin validate --strict .
-claude plugin test .
-claude --plugin-dir .          # lays the engine's types into .claude-plugin/types for the editor and tsc
-npx -p typescript@5 tsc -p .
-npx prettier@3 --check hooks
+sh check.sh
 ```
+
+It runs every check, the same script the CI runs on every push and pull request and once a week against the latest Claude Code (`.github/workflows/check.yml`). Besides the tests it starts Claude Code once without the mod and once with it and compares the tools on offer. Both starts end with `/exit` before a model is called, so they need no sign-in and cost nothing. The start with the mod also lays the engine's types into `.claude-plugin/types` for the editor and `tsc`.
+
+The banner and the social preview come from `docs/src/banner.py`. Change the script, not the SVG.
 
 ## License
 

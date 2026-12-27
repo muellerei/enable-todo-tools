@@ -14,17 +14,13 @@ Open an [issue](https://github.com/muellerei/enable-todo-tools/issues) or start 
 
 ## Build and check
 
-You need Claude Code (the version is under Requirements in the README) and Node. From a clone:
+You need Claude Code (the version is under Requirements in the README), Node and Python 3. From a clone:
 
 ```bash
-claude plugin validate --strict .
-claude plugin test .
-claude --plugin-dir . -p "reply with the word ok"   # lays down the types tsc needs, once
-npx -p typescript@5 tsc -p .
-npx prettier@3 --check hooks
+sh check.sh
 ```
 
-The third line is a short call to the model, so you need to be signed in. Stuck on a step? Tell me. I'd rather fix this page than have you struggle.
+It runs the same checks as the CI. It starts Claude Code twice but never calls a model, so you don't need to be signed in. Stuck on a step? Tell me. I'd rather fix this page than have you struggle.
 
 ## What makes a change easy to merge
 
