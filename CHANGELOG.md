@@ -4,6 +4,10 @@ All notable changes to enable-todo-tools are listed here. The format follows [Ke
 
 ## [Unreleased]
 
+### Added
+
+- The README says how to update: refresh the marketplace, then update the mod. With the second command alone, Claude Code 2.1.358 reported 0.1.0 as the latest version although 0.2.0 was out.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

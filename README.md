@@ -37,6 +37,15 @@ At the start of a session it sets `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` for the Clau
 
 Or from a shell: `claude plugin marketplace add muellerei/enable-todo-tools`, then `claude plugin install enable-todo-tools@muellerei-enable-todo-tools`.
 
+To update, run these in a shell, in this order, and restart Claude Code:
+
+```bash
+claude plugin marketplace update muellerei-enable-todo-tools
+claude plugin update enable-todo-tools@muellerei-enable-todo-tools
+```
+
+The second command alone can report that the old version is the latest, because it compares with the local copy of the marketplace. The first command refreshes that copy.
+
 To try it from a clone without installing:
 
 ```bash
